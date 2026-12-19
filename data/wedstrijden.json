@@ -1,0 +1,252 @@
+{
+ "source": "https://www.venv68.nl/256/uitslagen--programma/",
+ "team": "V en V'68 2",
+ "season": "2026/2027",
+ "fetched": "2026-12-19T14:39:30.147Z",
+ "logos": {
+  "venv": "icons/clubs/venv.png",
+  "noordbergum": "icons/clubs/noordbergum.jpg",
+  "hardegarijp": "icons/clubs/hardegarijp.png",
+  "burgum": "icons/clubs/burgum.png",
+  "joure": "icons/clubs/joure.png",
+  "fvc": "icons/clubs/fvc.png",
+  "marrum": "icons/clubs/marrum.png",
+  "irnsum": "icons/clubs/irnsum.png",
+  "frisia": "icons/clubs/frisia.png",
+  "lions": "icons/clubs/lions.png",
+  "leovardia": "icons/clubs/leovardia.png",
+  "scharnegoutum": "icons/clubs/scharnegoutum.png",
+  "gavc": "icons/clubs/gavc.png",
+  "foarut": "icons/clubs/foarut.png"
+ },
+ "dark": [
+  "ont"
+ ],
+ "matches": [
+  {
+   "id": "23018",
+   "date": "2026-09-05",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "Noordbergum 2",
+   "kind": "beker",
+   "status": "gepland"
+  },
+  {
+   "id": "23019",
+   "date": "2026-09-09",
+   "time": "20:00",
+   "home": "Hardegarijp 3",
+   "away": "V en V'68 2",
+   "kind": "beker",
+   "status": "gepland"
+  },
+  {
+   "id": "23016",
+   "date": "2026-09-12",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "FC Burgum 3",
+   "kind": "beker",
+   "status": "gepland"
+  },
+  {
+   "id": "22409",
+   "date": "2026-09-19",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "SC Joure 4",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22344",
+   "date": "2026-10-03",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "FVC 4",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "23403",
+   "date": "2026-10-20",
+   "time": "19:30",
+   "home": "ST Marrum/Wardy 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22417",
+   "date": "2026-10-24",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "Irnsum 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22381",
+   "date": "2026-10-31",
+   "time": "12:30",
+   "home": "LAC Frisia 1883 5",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22372",
+   "date": "2026-11-07",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "Lions'66 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22404",
+   "date": "2026-11-14",
+   "time": "17:30",
+   "home": "LAC Frisia 1883 4",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "23121",
+   "date": "2026-11-21",
+   "time": "12:00",
+   "home": "Leovardia 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22330",
+   "date": "2026-12-05",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "Scharnegoutum'70 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "23886",
+   "date": "2027-01-16",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "GAVC 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22325",
+   "date": "2027-01-30",
+   "time": "14:30",
+   "home": "SC Joure 4",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22341",
+   "date": "2027-02-06",
+   "time": "12:15",
+   "home": "Foarut 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22306",
+   "date": "2027-02-13",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "LAC Frisia 1883 4",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22363",
+   "date": "2027-03-06",
+   "time": "14:30",
+   "home": "FVC 4",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22411",
+   "date": "2027-03-13",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "ST Marrum/Wardy 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22310",
+   "date": "2027-03-20",
+   "time": "13:00",
+   "home": "Irnsum 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22385",
+   "date": "2027-04-03",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "LAC Frisia 1883 5",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22346",
+   "date": "2027-04-10",
+   "time": "11:45",
+   "home": "Lions'66 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22424",
+   "date": "2027-04-17",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "Foarut 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "22375",
+   "date": "2027-04-24",
+   "time": "12:15",
+   "home": "Scharnegoutum'70 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "23137",
+   "date": "2027-05-08",
+   "time": "12:00",
+   "home": "GAVC 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
+   "id": "23122",
+   "date": "2027-05-22",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "Leovardia 2",
+   "kind": "competitie",
+   "status": "gepland"
+  }
+ ]
+}

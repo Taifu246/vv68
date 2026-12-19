@@ -1,0 +1,14 @@
+{
+  "name": "vv68-coach",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "wedstrijden": "node tools/wedstrijden.mjs",
+    "test": "node --test tests/core.test.mjs tests/database.test.mjs tests/programme.test.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/interaction.mjs && node tests/wedstrijden.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}

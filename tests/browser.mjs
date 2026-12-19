@@ -6,7 +6,8 @@ import { launch, sleep } from './chrome.mjs';
 import { createDatabase, supabaseHandler } from './supabase-sim.mjs';
 
 const browser = await launch();
-const NONE = { '/data/wedstrijden.json': '{"team":"","matches":[],"logos":{}}' };
+// Lege instellingen: tests raken nooit de echte database.
+const NONE = { '/js/config.js': "export const SUPABASE_URL = ''; export const SUPABASE_KEY = '';", '/data/wedstrijden.json': '{"team":"","matches":[],"logos":{}}' };
 let server, failed = false;
 const step = (name) => console.log('✔ ' + name);
 const S = "(await import('./js/store.js'))";
@@ -259,7 +260,8 @@ try {
   const api = supabaseHandler(sim);
   let online = true;
   const origin = { url: '' };
-  const config = () => `export const SUPABASE_URL = '${origin.url}'; export const SUPABASE_KEY = 'sb_publishable_test';`;
+  let teamEmail = '';
+  const config = () => `export const SUPABASE_URL = '${origin.url}'; export const SUPABASE_KEY = 'sb_publishable_test'; export const TEAM_EMAIL = '${teamEmail}';`;
   const override = { ...NONE, get '/js/config.js'() { return config(); } };
   const gate = (req, res, body) => (online ? api(req, res, body) : req.socket.destroy());
   server = await serve({ port: 0, override, api: gate });
@@ -350,6 +352,27 @@ try {
   assert.equal(a.field[0], 'p12');
   assert.deepEqual([a.field, a.score, a.minutes, a.events], [b.field, b.score, b.minutes, b.events]);
   step('directe wissel met dezelfde minuten bij beide coaches');
+
+  // Teamlink: openen is koppelen, zonder iets te typen.
+  teamEmail = 'team@vv68.example.com';
+  await sim.db.query("select public.invite_coach('team@vv68.example.com', 'Coach')");
+  await sim.addUser(teamEmail, 'GeheimeTeamcode1234567');
+  const linked = await browser.newPage(390, 844);
+  await linked.goto(server.url);
+  await linked.waitFor("document.body.textContent.includes('Teamlink of teamcode')", 'koppelscherm');
+  await linked.type('input[type=password]', 'fout');
+  await linked.click('button[type=submit]');
+  await linked.waitFor("document.body.textContent.includes('werkt niet')", 'foute code geweigerd');
+  await linked.type('input[type=password]', server.url + '#team=GeheimeTeamcode1234567');
+  await linked.click('button[type=submit]');
+  await linked.waitFor("!!document.querySelector('.wbtns')", 'geplakte link');
+  const viaLink = await browser.newPage(390, 844);
+  await viaLink.send('Page.navigate', { url: server.url + '#team=GeheimeTeamcode1234567' });
+  await viaLink.waitFor("!!document.querySelector('.wbtns')", 'teamlink');
+  assert.equal(await viaLink.evaluate('location.hash'), '', 'code weg uit de adresbalk');
+  await synced(viaLink);
+  assert.equal(await viaLink.evaluate(js('return store.me().name;')), 'Coach');
+  step('teamlink koppelt zonder inloggen; een foute code niet');
 
   const real = [...anne.errors, ...bram.errors].filter((e) => !/Failed to load resource/.test(e));
   assert.deepEqual(real, []);

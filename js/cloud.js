@@ -1,5 +1,10 @@
 // Kleine Supabase-client (inloggen en databasefuncties) zonder externe bibliotheek.
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
+import * as config from './config.js';
+
+const { SUPABASE_URL, SUPABASE_KEY } = config;
+export const TEAM_EMAIL = config.TEAM_EMAIL ?? '';
+/** De teamcode uit een geplakte teamlink, of de code zelf. */
+export const teamCode = (text) => String(text).trim().replace(/^.*#team=/, '');
 
 export const configured = !!(SUPABASE_URL && SUPABASE_KEY);
 const SESSION = 'vv68-sessie';

@@ -4,7 +4,8 @@ import { serve } from '../tools/serve.mjs';
 import { launch, sleep } from './chrome.mjs';
 
 const browser = await launch();
-const NONE = { '/data/wedstrijden.json': '{"team":"","matches":[],"logos":{}}' };
+// Lege instellingen: tests raken nooit de echte database.
+const NONE = { '/js/config.js': "export const SUPABASE_URL = ''; export const SUPABASE_KEY = '';", '/data/wedstrijden.json': '{"team":"","matches":[],"logos":{}}' };
 let server, failed = false;
 const step = (name) => console.log('✔ ' + name);
 const js = (body) => `(async () => { const store = await import('./js/store.js'); const engine = await import('./js/engine.js'); const stats = await import('./js/stats.js'); const m = store.activeMatch(); ${body} })()`;

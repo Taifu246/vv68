@@ -59,41 +59,54 @@ function tick() {
   }
 }
 
-function loginScreen() {
+async function connect(email, password) {
+  await cloud.signIn(email, password);
+  // Ander account dan voorheen: begin met een schone cache.
+  if (store.me() && store.me().userId !== cloud.session().userId) return store.forgetCache();
+  shell();
+  render(true);
+  await store.syncNow();
+}
+
+function loginScreen(message = '') {
   main = null;
+  const team = !!cloud.TEAM_EMAIL;
   let email = cloud.session()?.email ?? '', password = '';
-  const error = h('p', { class: 'error', role: 'alert' });
+  const error = h('p', { class: 'error', role: 'alert' }, message);
   app.replaceChildren(h('form', { class: 'widget login', onsubmit: async (e) => {
     e.preventDefault();
     error.textContent = '';
     const submit = e.target.querySelector('[type=submit]');
     submit.disabled = true;
     try {
-      await cloud.signIn(email, password);
-      // Ander account dan voorheen: begin met een schone cache.
-      if (store.me() && store.me().userId !== cloud.session().userId) return store.forgetCache();
-      shell();
-      render(true);
-      await store.syncNow();
+      await (team ? connect(cloud.TEAM_EMAIL, cloud.teamCode(password)) : connect(email, password));
     } catch (err) {
-      error.textContent = err.offline ? 'Voor de eerste keer inloggen is internet nodig.' : err.message;
+      error.textContent = err.offline ? 'Voor de eerste keer inloggen is internet nodig.' : team ? 'Deze teamlink werkt niet (meer).' : err.message;
       submit.disabled = false;
     }
   } },
     h('img', { src: 'icons/logo.png', alt: "V en V '68 Garyp" }),
     h('h1', {}, "V en V '68 2"),
-    field('E-mailadres', h('input', { type: 'email', required: true, autocomplete: 'username', value: email, oninput: (e) => { email = e.target.value; } })),
-    field('Wachtwoord', h('input', { type: 'password', required: true, autocomplete: 'current-password', oninput: (e) => { password = e.target.value; } })),
-    h('button', { type: 'submit', class: 'btn primary' }, 'Inloggen'),
+    !team && field('E-mailadres', h('input', { type: 'email', required: true, autocomplete: 'username', value: email, oninput: (e) => { email = e.target.value; } })),
+    field(team ? 'Teamlink of teamcode' : 'Wachtwoord', h('input', { type: 'password', required: true, autocomplete: 'current-password', oninput: (e) => { password = e.target.value; } })),
+    h('button', { type: 'submit', class: 'btn primary' }, team ? 'Koppelen' : 'Inloggen'),
     error,
-    h('p', {}, 'Alleen voor uitgenodigde coaches.')));
+    h('p', {}, team ? 'Alleen voor coaches. Open de teamlink die je hebt gekregen, of plak hem hierboven.' : 'Alleen voor uitgenodigde coaches.')));
 }
 
 async function start() {
   await store.init();
   store.subscribe(() => render());
-  setLoginHandler(loginScreen);
-  if (cloud.configured && !cloud.session()) loginScreen();
+  setLoginHandler(() => loginScreen());
+  // Een teamlink koppelt zonder iets te typen; de code verdwijnt daarna uit de adresbalk.
+  const code = cloud.configured && cloud.TEAM_EMAIL && location.hash.startsWith('#team=') ? cloud.teamCode(location.hash) : '';
+  addEventListener('hashchange', () => { if (location.hash.startsWith('#team=')) location.reload(); });
+  if (code) {
+    history.replaceState(null, '', location.pathname + location.search);
+    try { await connect(cloud.TEAM_EMAIL, code); } catch (e) {
+      loginScreen(e.offline ? 'Voor de eerste keer koppelen is internet nodig. Open de link daarna opnieuw.' : 'Deze teamlink werkt niet (meer).');
+    }
+  } else if (cloud.configured && !cloud.session()) loginScreen();
   else {
     shell();
     render(true);

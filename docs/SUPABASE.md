@@ -25,6 +25,22 @@ Voor iedere coach twee stappen:
 Geef de coach het tijdelijke wachtwoord. Wijzigen kan in de app: *tandwiel → Account → Wachtwoord wijzigen*.
 Er worden geen e-mails verstuurd, dus een eigen mailserver is niet nodig.
 
+## Zonder inloggen: de teamlink
+In plaats van een account per coach (stap 4) kan één gezamenlijk account:
+
+1. `select public.invite_coach('team@vv68.example.com', 'Coach');`
+2. **Add user** met dat e-mailadres, **Auto Confirm User** aan, en als wachtwoord een lange teamcode (minstens 20 letters en cijfers).
+3. Stuur de coaches `https://<gebruikersnaam>.github.io/<repository>/#team=<teamcode>`. Openen is genoeg.
+   Vanaf het beginscherm (iPhone) kan de app de link nog een keer vragen: plak hem dan in het veld.
+
+Wie de link heeft, kan bij de teamgegevens. Zet hem daarom nooit op GitHub of een openbare plek.
+Uitgelekt of een coach gestopt? Voer uit, met een nieuwe code, en stuur de nieuwe link rond:
+```sql
+update auth.users set encrypted_password = extensions.crypt('NIEUWE-CODE', extensions.gen_salt('bf')) where email = 'team@vv68.example.com';
+delete from auth.sessions where user_id = (select id from auth.users where email = 'team@vv68.example.com');
+```
+Telefoons met de oude koppeling houden hooguit nog een uur toegang.
+
 ## 5. De app koppelen
 1. Kopieer in Supabase onder **Project Settings** de **Project URL** (`https://….supabase.co`) en onder **API Keys** de **Publishable key** (`sb_publishable_…`).
 2. Vul beide in `js/config.js` in.

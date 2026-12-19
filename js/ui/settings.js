@@ -137,7 +137,8 @@ export function accountSheet() {
       cloud.configured && [
         h('p', {}, `Ingelogd als ${store.me()?.name ?? cloud.session()?.email ?? '–'}.`),
         store.sync.state === 'login' && button('Inloggen', () => { close(); onLogin(); }, 'primary small'),
-        h('details', {}, h('summary', {}, 'Wachtwoord wijzigen'),
+        // De teamcode wijzigen gaat via Supabase, anders werkt de link van de anderen niet meer.
+        cloud.session()?.email !== cloud.TEAM_EMAIL && h('details', {}, h('summary', {}, 'Wachtwoord wijzigen'),
           field('Nieuw wachtwoord (minstens 8 tekens)', h('input', { type: 'password', autocomplete: 'new-password', oninput: (e) => { password = e.target.value; } })),
           button('Wijzigen', async () => {
             if (password.length < 8) return toast('Minstens 8 tekens.');

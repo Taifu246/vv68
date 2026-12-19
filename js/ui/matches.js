@@ -18,11 +18,11 @@ function rows() {
   const own = (m) => row(m, m.home ? US : m.opponent || 'Tegenstander', m.home ? m.opponent || 'Tegenstander' : US, { id: m.id });
   const list = (file?.matches ?? []).map((f) => {
     const record = recordFor(data, f);
-    if (!record) return { id: recordId(f), date: f.date, home: f.home, away: f.away, status: f.status };
+    if (!record) return { id: recordId(f), date: f.date, home: f.home, away: f.away, status: f.status, score: f.score };
     used.add(record.id);
     // Volg de eigen registratie; zonder eigen aanpassing staat de naam van de bron er.
     const changed = record.opponent !== record.source?.opponent || record.home !== record.source?.home;
-    return { ...(changed ? own(record) : { id: record.id, date: record.date, home: f.home, away: f.away }), status: f.status };
+    return { ...(changed ? own(record) : { id: record.id, date: record.date, home: f.home, away: f.away }), status: f.status, score: f.score };
   });
   const season = data.seasons.find((s) => s.name === file?.season)?.id ?? data.seasonId;
   for (const m of data.matches) if (!used.has(m.id) && store.isReal(m) && (m.seasonId === season || m.status === 'live')) list.push(own(m));
@@ -48,7 +48,7 @@ export function pickerSheet(details) {
       onclick: () => { close(); store.setActive(r.id); },
     },
     h('small', {}, fmtDate(r.date), r.status && r.status !== 'gepland' ? h('em', {}, r.status) : null),
-    logo(r.home), h('span', { class: 'home' }, r.home.replaceAll('/', '/\u200b')), h('i', { class: 'dash' }, '–'), h('span', { class: 'away' }, r.away.replaceAll('/', '/\u200b')), logo(r.away))));
+    logo(r.home), h('span', { class: 'home' }, r.home.replaceAll('/', '/\u200b')), h('i', { class: 'dash' }, r.score ? `${r.score[0]}–${r.score[1]}` : '–'), h('span', { class: 'away' }, r.away.replaceAll('/', '/\u200b')), logo(r.away))));
     if (!scrolled) {
       scrolled = true;
       requestAnimationFrame(() => document.querySelector('.fixtures .on')?.scrollIntoView({ block: 'center' }));

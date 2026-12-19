@@ -10,7 +10,8 @@ Handmatig bijwerken: `npm run wedstrijden`. Na publicatie doet `.github/workflow
 zonder dat er een computer aan hoeft te staan. De app leest alleen het eigen bestand.
 
 - Het officiële wedstrijdnummer is de sleutel: een nieuwe datum is een verplaatsing, geen nieuwe wedstrijd.
-- Uitslagen worden niet overgenomen.
+- Uitslagen komen van de clubsite en staan in de keuzelijst. Ze tellen niet mee in de spelerscijfers; die komen
+  alleen uit jullie eigen registraties.
 - Lukt ophalen niet, dan blijft het vorige bestand staan. De beveiliging van de clubsite (Cloudflare) weigert
   sommige programma's; vanaf GitHub is dat nog niet uitgeprobeerd. Start de workflow na publicatie één keer met de hand
   (tabblad **Actions** → *Run workflow*). Lukt het daar niet, draai dan af en toe `npm run wedstrijden` en push.

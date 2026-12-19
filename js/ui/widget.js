@@ -365,7 +365,10 @@ function strips(match, state) {
   const live = data.matches.find((m) => m.status === 'live' && m.id !== match.id);
   const bad = ['login', 'geweigerd', 'fout'].includes(store.sync.state);
   const fixture = match.status === 'gepland' && fixtureOf(match);
+  const official = match.status === 'klaar' && fixtureOf(match)?.score;
+  const ours = match.home ? [state.score.us, state.score.them] : [state.score.them, state.score.us];
   return [
+    official && official.join() !== ours.join() && h('div', { class: 'strip' }, h('span', {}, `Uitslag volgens de clubsite: ${official.join('–')}. Voeg de doelpunten toe.`)),
     fixture && fixture.status !== 'gepland' && h('div', { class: 'strip warn' }, h('span', {}, fixture.status === 'afgelast' ? 'Afgelast volgens de clubsite.' : 'Staat niet meer in het programma.')),
     store.storageError && h('div', { class: 'strip warn' }, h('span', {}, store.storageError)),
     bad && h('div', { class: 'strip warn' }, h('span', {}, SYNC[store.sync.state][0]), button('Bekijk', accountSheet, 'tiny')),
@@ -379,7 +382,10 @@ function strips(match, state) {
 
 // ---------- Het scherm ----------
 function header(match, state) {
-  const [a, b] = match.home ? [state.score.us, state.score.them] : [state.score.them, state.score.us];
+  let [a, b] = match.home ? [state.score.us, state.score.them] : [state.score.them, state.score.us];
+  // Zonder eigen registratie geldt de uitslag van de clubsite.
+  const official = fixtureOf(match)?.score;
+  if (match.status === 'gepland' && official) [a, b] = official;
   const open = () => pickerSheet(matchSheet);
   const us = h('button', { type: 'button', class: 'team', onclick: open, title: 'Wedstrijd kiezen' }, "V en V'68");
   const them = h('button', { type: 'button', class: 'team opp', onclick: open, title: 'Wedstrijd kiezen' }, (match.opponent || 'Tegenstander').replaceAll('/', '/\u200b'));
@@ -441,7 +447,7 @@ function benchRow(match, view, advised) {
       const el = h('button', { type: 'button', class: cls, 'data-player': id, 'data-pid': id, title: advised === id ? 'Aanbevolen invaller' : null },
         h('span', { class: 'kit' }, shirt(p?.pos === 'K', false), h('span', { class: 'num' }, p?.number ?? ''), marks(match, state, basis, id)),
         h('span', { class: 'plate' }, p?.name ?? '?'),
-        !basis && h('span', { class: 'sub' }, `${state.minutes.get(id) || 0}'`));
+        !basis && p?.pos !== 'K' && h('span', { class: 'sub' }, `${state.minutes.get(id) || 0}'`));
       return draggable(el, {
         onTap: () => tap({ player: id }, id),
         onMenu: () => openMenu({ player: id }, id),
@@ -555,7 +561,7 @@ export function renderWidget(root, redraw) {
     const p = player(id);
     return {
       name: p?.name ?? '?', number: p?.number,
-      sub: basis ? null : `${state.minutes.get(id) || 0}'`,
+      sub: basis || p?.pos === 'K' ? null : `${state.minutes.get(id) || 0}'`, // de keeper speelt altijd
       dim: !basis && state.suspended.has(id),
       marks: marks(match, state, basis, id),
     };

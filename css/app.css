@@ -319,4 +319,4 @@ button.team { cursor: pointer; }
 .fixtures img, .fixtures .nologo { width: 26px; height: 26px; object-fit: contain; }
 .fixtures img.dark { background: var(--navy); border-radius: 6px; padding: 2px; }
 .fixtures .nologo { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--navy); color: #fff; font-size: .55rem; font-style: normal; font-weight: 900; }
-.fixtures .dash { font-style: normal; opacity: .5; }
+.fixtures .dash { font-style: normal; font-weight: 900; white-space: nowrap; }

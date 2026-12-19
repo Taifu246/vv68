@@ -2,7 +2,7 @@
  "source": "https://www.venv68.nl/256/uitslagen--programma/",
  "team": "V en V'68 2",
  "season": "2026/2027",
- "fetched": "2026-12-19T14:39:30.147Z",
+ "fetched": "2026-12-19T15:26:52.577Z",
  "logos": {
   "venv": "icons/clubs/venv.png",
   "noordbergum": "icons/clubs/noordbergum.jpg",
@@ -24,6 +24,10 @@
  ],
  "matches": [
   {
+   "score": [
+    5,
+    0
+   ],
    "id": "23018",
    "date": "2026-09-05",
    "time": "14:00",
@@ -33,6 +37,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    4,
+    2
+   ],
    "id": "23019",
    "date": "2026-09-09",
    "time": "20:00",
@@ -42,6 +50,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    1,
+    1
+   ],
    "id": "23016",
    "date": "2026-09-12",
    "time": "14:00",
@@ -51,6 +63,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    5,
+    3
+   ],
    "id": "22409",
    "date": "2026-09-19",
    "time": "14:00",
@@ -60,6 +76,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    5,
+    1
+   ],
    "id": "22344",
    "date": "2026-10-03",
    "time": "14:00",
@@ -69,6 +89,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    2,
+    2
+   ],
    "id": "23403",
    "date": "2026-10-20",
    "time": "19:30",
@@ -78,6 +102,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    0,
+    1
+   ],
    "id": "22417",
    "date": "2026-10-24",
    "time": "14:00",
@@ -87,6 +115,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    1,
+    6
+   ],
    "id": "22381",
    "date": "2026-10-31",
    "time": "12:30",
@@ -96,6 +128,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    1,
+    2
+   ],
    "id": "22372",
    "date": "2026-11-07",
    "time": "14:00",
@@ -105,6 +141,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    4,
+    0
+   ],
    "id": "22404",
    "date": "2026-11-14",
    "time": "17:30",
@@ -114,6 +154,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    2,
+    1
+   ],
    "id": "23121",
    "date": "2026-11-21",
    "time": "12:00",
@@ -123,6 +167,10 @@
    "status": "gepland"
   },
   {
+   "score": [
+    3,
+    2
+   ],
    "id": "22330",
    "date": "2026-12-05",
    "time": "14:00",

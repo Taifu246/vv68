@@ -69,7 +69,14 @@ try {
   const rows = await anne.evaluate("[...document.querySelectorAll('.fixtures button')].map((b) => [b.dataset.match, b.querySelector('.home').textContent.replace('\u200b', ''), b.querySelector('.away').textContent.replace('\u200b', '')])");
   assert.deepEqual(rows, real.matches.map((f) => [recordId(f), f.home, f.away]), 'thuis/uit-volgorde en datumvolgorde');
   await anne.shot('31-keuzelijst', false);
+  const played = real.matches.filter((f) => f.score);
+  assert.equal(await anne.evaluate("[...document.querySelectorAll('.fixtures .dash')].filter((d) => d.textContent !== '–').length"), played.length, 'alle uitslagen in de lijst');
   await close(anne);
+  await pick(anne, recordId(played[0]));
+  assert.equal(await anne.evaluate("[...document.querySelectorAll('.score b')].map((b) => +b.textContent).join()"), played[0].score.join(), 'uitslag bovenin');
+  await anne.shot('34-uitslag', false);
+  await pick(anne, recordId(next));
+  assert.equal((await info(anne)).records.length, 1, 'een uitslag bekijken legt niets vast');
   step(`keuzelijst: ${real.matches.length} echte wedstrijden met logo's; eerstvolgende is voorgeselecteerd`);
 
   // ---------- Twee wedstrijden vastleggen en wisselen ----------

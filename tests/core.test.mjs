@@ -1,3 +1,4 @@
+import { slotsOf } from '../js/model.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { defaultData, newMatch, newPlayer } from '../js/model.js';
@@ -314,4 +315,19 @@ test('advies voor de invaller: positie, speeltijd vandaag en recente wissel', ()
   const sent = state();
   sent.sentOff.add('p13');
   assert.equal(recommend(data, match, 'LA', ['p13'], sent), null, 'niet na rood');
+});
+
+test('de keeper speelt altijd: nooit door speeltijd op de bank en niet in het wisselschema', () => {
+  const data = defaultData();
+  const reserve = data.players[11];
+  Object.assign(reserve, { pos: 'K', keeper: true });
+  // De vaste keeper (p11) speelde alles, de reservekeeper niets.
+  data.matches[0].status = 'klaar';
+  data.matches[0].endMinute = 90;
+  const next = { ...structuredClone(data.matches[0]), id: 'volgende', status: 'gepland', endMinute: null, date: '2099-01-01', strategy: 'speeltijd' };
+  data.matches.push(next);
+  const keeperSlot = slotsOf(next).findIndex((s) => s.role === 'K');
+  next.lineup = generateLineup(data, next, 'speeltijd').lineup;
+  assert.equal(next.lineup[keeperSlot], 'p11');
+  assert.ok(planSubs(data, next).subs.every((s) => s.out !== 'p11' && s.in !== reserve.id));
 });

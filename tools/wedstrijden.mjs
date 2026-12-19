@@ -4,7 +4,7 @@
 // Zelfstandig: de app leest alleen het bestand dat dit script schrijft.
 //
 // robots.txt van venv68.nl sluit o.a. *.aspx, *.ashx, *.png en *.jpg uit; die worden daar niet
-// opgevraagd. Uitslagen worden bewust niet overgenomen. Bij elke fout blijft het oude bestand staan.
+// opgevraagd. Bij elke fout blijft het oude bestand staan.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFile } from 'node:child_process';
@@ -58,7 +58,9 @@ export function parseProgramme(page, season) {
     const d = dayMonth(cells[0]);
     if (cells.length < 6 || !id || !d) continue;
     const kind = cells[4].toLowerCase();
+    const score = /^\s*(\d+)\s*-\s*(\d+)/.exec(cells[5]);
     matches.push({
+      ...(score && { score: [+score[1], +score[2]] }), // thuis, uit
       id, date: `${d.month >= 7 ? season : season + 1}-${pad(d.month)}-${pad(d.day)}`,
       time: cells[1].replace('.', ':') || null, home: cells[2], away: cells[3],
       kind: TYPES[kind] ?? (kind || 'onbekend'), status: 'gepland',
@@ -92,7 +94,9 @@ export function mergeProgramme(previous, found, cancelled, todayIso) {
     const listed = cancelled.some((c) => c.date === m.date && c.teams.includes(TEAM) && (c.teams.includes(m.home) && c.teams.includes(m.away)));
     // Een afgelasting blijft gelden tot de wedstrijd een nieuwe datum krijgt.
     const off = listed || (old?.status === 'afgelast' && old.date === m.date);
-    return { ...m, status: off ? 'afgelast' : 'gepland' };
+    // Een eenmaal bekende uitslag blijft staan als de site hem even niet toont.
+    const score = m.score ?? (old?.date === m.date ? old.score : undefined);
+    return { ...m, ...(score && { score }), status: off && !score ? 'afgelast' : 'gepland' };
   });
   for (const old of before.values()) merged.push({ ...old, status: old.date >= todayIso && old.status === 'gepland' ? 'vervallen' : old.status });
   return merged.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));

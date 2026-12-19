@@ -47,7 +47,7 @@ export function statsSheet() {
           COLUMNS.slice(1).map(([key]) => h('td', {}, r[key])))))),
       h('details', {}, h('summary', {}, 'Klassementen'), h('div', { class: 'rankings' },
         top('Topscorers', 'goals', (r) => r.goals), top('Meeste assists', 'assists', (r) => r.assists),
-        top('Meeste speelminuten', 'minutes', (r) => r.minutes), top('Minste relatieve speeltijd', 'pct', (r) => r.pct != null && r.active, true, (v) => round(v) + '%'))),
+        top('Meeste speelminuten', 'minutes', (r) => r.minutes), top('Minste relatieve speeltijd', 'pct', (r) => r.pct != null && r.active && store.get().players.find((p) => p.id === r.id)?.pos !== 'K', true, (v) => round(v) + '%'))),
     ];
   });
 }

@@ -31,6 +31,7 @@ const setClock = async (page, minute) => {
 };
 /** Eruit en erin kiezen in het wisselpaneel. */
 const pair = async (page, out = 0, inn = 0) => {
+  await page.waitFor("!!document.querySelector('.sheet .twocol')", 'wisselvenster');
   await page.evaluate(`document.querySelectorAll('.twocol > div')[0].querySelectorAll('.pick')[${out}].id = 'eruit'`);
   await page.click('#eruit');
   await page.evaluate(`document.querySelectorAll('.twocol > div')[1].querySelectorAll('.pick')[${inn}].id = 'erin'`);

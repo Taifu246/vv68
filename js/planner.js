@@ -66,7 +66,9 @@ export function history(data, match) {
   const before = finishedMatches(data, match.seasonId)
     .filter((m) => m.id !== match.id && (m.date < match.date || (m.date === match.date && m.created < match.created)));
   const rows = playerStats(data, before);
-  const known = [...rows.values()].filter((r) => r.available);
+  // De keeper speelt altijd en telt niet mee in de verdeling van speeltijd.
+  const keepers = new Set(data.players.filter((p) => p.pos === 'K').map((p) => p.id));
+  const known = [...rows.values()].filter((r) => r.available && !keepers.has(r.id));
   // Zonder historie krijgt een speler het teamgemiddelde: geen voor- of nadeel.
   const avg = known.length ? known.reduce((s, r) => s + r.minutes / r.available, 0) / known.length : 0.7;
   const out = new Map();
@@ -100,7 +102,7 @@ export function generateLineup(data, match, strategy = data.settings.strategy) {
   const value = (p, i) => {
     const role = slots[i].role;
     const h = hist.get(p.id);
-    let v = wPos * fit(p, role) + wTime * h.need;
+    let v = wPos * fit(p, role) + (role === 'K' ? 0 : wTime * h.need);
     if (role === 'K') v += fit(p, role) > 0.5 ? 1000 : 0; // een echte keeper hoort in het doel
     if (p.maxMinutes != null && p.maxMinutes < halfLength(match)) v -= wTime * 0.5;
     return v;
@@ -127,7 +129,8 @@ export function generateLineup(data, match, strategy = data.settings.strategy) {
   if (goalie && fit(goalie, 'K') < 0.5) warnings.push(`Geen keeper beschikbaar: ${goalie.name} staat in het doel.`);
 
   const reasons = {};
-  const fairest = present.length ? Math.min(...present.map((p) => hist.get(p.id).ratio)) : 0;
+  const outfield = present.filter((p) => p.pos !== 'K');
+  const fairest = outfield.length ? Math.min(...outfield.map((p) => hist.get(p.id).ratio)) : 0;
   const anyHistory = present.some((p) => hist.get(p.id).known);
   for (const p of present) {
     const h = hist.get(p.id);
@@ -145,8 +148,8 @@ export function generateLineup(data, match, strategy = data.settings.strategy) {
         warnings.push(`${p.name} speelt niet op de voorkeurspositie (${where}).`);
       }
     }
-    if (h.benchStreak >= 1) bits.push(`begon ${h.benchStreak}× op rij op de bank`);
-    if (anyHistory && h.known) bits.push(h.ratio === fairest ? `minste speeltijd (${pct(h.ratio)})` : `speeltijd ${pct(h.ratio)}`);
+    if (p.pos !== 'K' && h.benchStreak >= 1) bits.push(`begon ${h.benchStreak}× op rij op de bank`);
+    if (p.pos !== 'K' && anyHistory && h.known) bits.push(h.ratio === fairest ? `minste speeltijd (${pct(h.ratio)})` : `speeltijd ${pct(h.ratio)}`);
     if (i < 0 && !locked.has(p.id) && !bits.length) bits.push('start op de bank');
     reasons[p.id] = bits.join(' · ');
   }

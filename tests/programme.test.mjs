@@ -35,10 +35,12 @@ test('clubnamen', () => {
   assert.equal(initials('LAC Frisia 1883 4'), 'LF1');
 });
 
-test('inlezen: datum in het juiste jaar, ander seizoen geweigerd, uitslag niet overgenomen', () => {
+test('inlezen: datum in het juiste jaar, ander seizoen geweigerd, uitslag thuis-uit', () => {
   const found = parseProgramme(page([row(1, '5 sep', "V en V'68 2", 'Noordbergum 2', '3 - 1'), row(2, '16 jan', 'GAVC 2', "V en V'68 2")]), 2026);
   assert.deepEqual(found.map((m) => [m.id, m.date, m.time]), [['1', '2026-09-05', '14:00'], ['2', '2027-01-16', '14:00']]);
-  assert.ok(!('home_goals' in found[0]) && !('score' in found[0]));
+  assert.deepEqual(found[0].score, [3, 1]);
+  assert.ok(!('score' in found[1]));
+  assert.deepEqual(mergeProgramme(found, [{ ...found[0], score: undefined }], [], '2026-09-06').find((m) => m.id === '1').score, [3, 1], 'uitslag blijft');
   assert.throws(() => parseProgramme(page([]), 2025), /seizoen/);
   assert.throws(() => parseProgramme('<select><option selected="selected" value="1">2026/2027</option></select>', 2026), /programmatabel/);
 });

@@ -2,7 +2,7 @@
  "source": "https://www.venv68.nl/256/uitslagen--programma/",
  "team": "V en V'68 2",
  "season": "2026/2027",
- "fetched": "2026-12-19T15:26:52.577Z",
+ "fetched": "2026-12-21T12:57:44.191Z",
  "logos": {
   "venv": "icons/clubs/venv.png",
   "noordbergum": "icons/clubs/noordbergum.jpg",
@@ -186,7 +186,7 @@
    "home": "V en V'68 2",
    "away": "GAVC 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "22325",
@@ -195,7 +195,7 @@
    "home": "SC Joure 4",
    "away": "V en V'68 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "22341",
@@ -204,7 +204,7 @@
    "home": "Foarut 2",
    "away": "V en V'68 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "22306",
@@ -213,7 +213,7 @@
    "home": "V en V'68 2",
    "away": "LAC Frisia 1883 4",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "22363",
@@ -222,7 +222,7 @@
    "home": "FVC 4",
    "away": "V en V'68 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "22411",
@@ -231,7 +231,7 @@
    "home": "V en V'68 2",
    "away": "ST Marrum/Wardy 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "22310",
@@ -240,7 +240,7 @@
    "home": "Irnsum 2",
    "away": "V en V'68 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "22385",
@@ -249,7 +249,7 @@
    "home": "V en V'68 2",
    "away": "LAC Frisia 1883 5",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "22346",
@@ -258,7 +258,7 @@
    "home": "Lions'66 2",
    "away": "V en V'68 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "22424",
@@ -267,7 +267,7 @@
    "home": "V en V'68 2",
    "away": "Foarut 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "22375",
@@ -276,7 +276,7 @@
    "home": "Scharnegoutum'70 2",
    "away": "V en V'68 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "23137",
@@ -285,7 +285,7 @@
    "home": "GAVC 2",
    "away": "V en V'68 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   },
   {
    "id": "23122",
@@ -294,7 +294,7 @@
    "home": "V en V'68 2",
    "away": "Leovardia 2",
    "kind": "competitie",
-   "status": "gepland"
+   "status": "vervallen"
   }
  ]
 }

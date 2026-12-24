@@ -2,7 +2,7 @@
  "source": "https://www.venv68.nl/256/uitslagen--programma/",
  "team": "V en V'68 2",
  "season": "2026/2027",
- "fetched": "2026-12-21T12:57:44.191Z",
+ "fetched": "2026-12-24T12:26:56.150Z",
  "logos": {
   "venv": "icons/clubs/venv.png",
   "noordbergum": "icons/clubs/noordbergum.jpg",
@@ -189,6 +189,15 @@
    "status": "vervallen"
   },
   {
+   "id": "24055",
+   "date": "2027-01-16",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "GAVC 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
    "id": "22325",
    "date": "2027-01-30",
    "time": "14:30",
@@ -196,6 +205,15 @@
    "away": "V en V'68 2",
    "kind": "competitie",
    "status": "vervallen"
+  },
+  {
+   "id": "24030",
+   "date": "2027-01-30",
+   "time": "14:30",
+   "home": "SC Joure 4",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
   },
   {
    "id": "22341",
@@ -207,6 +225,15 @@
    "status": "vervallen"
   },
   {
+   "id": "24040",
+   "date": "2027-02-06",
+   "time": "12:15",
+   "home": "Foarut 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
    "id": "22306",
    "date": "2027-02-13",
    "time": "14:00",
@@ -214,6 +241,15 @@
    "away": "LAC Frisia 1883 4",
    "kind": "competitie",
    "status": "vervallen"
+  },
+  {
+   "id": "24012",
+   "date": "2027-02-13",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "LAC Frisia 1883 4",
+   "kind": "competitie",
+   "status": "gepland"
   },
   {
    "id": "22363",
@@ -225,6 +261,15 @@
    "status": "vervallen"
   },
   {
+   "id": "24058",
+   "date": "2027-03-06",
+   "time": "14:30",
+   "home": "FVC 4",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
    "id": "22411",
    "date": "2027-03-13",
    "time": "14:00",
@@ -232,6 +277,15 @@
    "away": "ST Marrum/Wardy 2",
    "kind": "competitie",
    "status": "vervallen"
+  },
+  {
+   "id": "24034",
+   "date": "2027-03-13",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "ST Marrum/Wardy 2",
+   "kind": "competitie",
+   "status": "gepland"
   },
   {
    "id": "22310",
@@ -243,6 +297,15 @@
    "status": "vervallen"
   },
   {
+   "id": "23985",
+   "date": "2027-03-20",
+   "time": "13:00",
+   "home": "Irnsum 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
    "id": "22385",
    "date": "2027-04-03",
    "time": "14:00",
@@ -250,6 +313,15 @@
    "away": "LAC Frisia 1883 5",
    "kind": "competitie",
    "status": "vervallen"
+  },
+  {
+   "id": "24002",
+   "date": "2027-04-03",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "LAC Frisia 1883 5",
+   "kind": "competitie",
+   "status": "gepland"
   },
   {
    "id": "22346",
@@ -261,6 +333,15 @@
    "status": "vervallen"
   },
   {
+   "id": "23984",
+   "date": "2027-04-10",
+   "time": "11:45",
+   "home": "Lions'66 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
    "id": "22424",
    "date": "2027-04-17",
    "time": "14:00",
@@ -268,6 +349,15 @@
    "away": "Foarut 2",
    "kind": "competitie",
    "status": "vervallen"
+  },
+  {
+   "id": "24006",
+   "date": "2027-04-17",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "Foarut 2",
+   "kind": "competitie",
+   "status": "gepland"
   },
   {
    "id": "22375",
@@ -279,6 +369,15 @@
    "status": "vervallen"
   },
   {
+   "id": "24041",
+   "date": "2027-04-24",
+   "time": "12:15",
+   "home": "Scharnegoutum'70 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
    "id": "23137",
    "date": "2027-05-08",
    "time": "12:00",
@@ -288,6 +387,15 @@
    "status": "vervallen"
   },
   {
+   "id": "24004",
+   "date": "2027-05-08",
+   "time": "12:00",
+   "home": "GAVC 2",
+   "away": "V en V'68 2",
+   "kind": "competitie",
+   "status": "gepland"
+  },
+  {
    "id": "23122",
    "date": "2027-05-22",
    "time": "14:00",
@@ -295,6 +403,15 @@
    "away": "Leovardia 2",
    "kind": "competitie",
    "status": "vervallen"
+  },
+  {
+   "id": "24022",
+   "date": "2027-05-22",
+   "time": "14:00",
+   "home": "V en V'68 2",
+   "away": "Leovardia 2",
+   "kind": "competitie",
+   "status": "gepland"
   }
  ]
 }
